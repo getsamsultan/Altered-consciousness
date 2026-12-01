@@ -68,7 +68,7 @@ needs is roughly what you would need to run a quantised copy of the model.
 You need Python 3.10+ and PyTorch 2.6+ installed for your hardware. Then run:
 
 ```sh
-pip install -U git+https://github.com/getsamsultan/Altered-consciousness.git
+pip install -U altered-consciousness
 altered-consciousness Qwen/Qwen3-4B-Instruct-2507
 ```
 
