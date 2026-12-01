@@ -13,7 +13,7 @@ from .config import (
     ModifierConfig,
 )
 from .config import (
-    Settings as HereticSettings,
+    Settings as CoreSettings,
 )
 from .model import Model
 from .plugin import Context, Plugin, load_plugin
@@ -60,10 +60,10 @@ class Modifier(Plugin, ABC, Generic[Parameters]):
 
     def __init__(
         self,
-        heretic_settings: HereticSettings,
+        core_settings: CoreSettings,
         settings: BaseModel | None = None,
     ) -> None:
-        super().__init__(heretic_settings=heretic_settings, settings=settings)
+        super().__init__(core_settings=core_settings, settings=settings)
 
     @abstractmethod
     def suggest_parameters(self, ctx: Context, trial: Trial) -> Parameters:
@@ -106,7 +106,7 @@ class ModifierEntry:
 
 
 def load_and_init_modifiers(
-    settings: HereticSettings,
+    settings: CoreSettings,
     model: Model,
 ) -> list[ModifierEntry]:
     """
@@ -145,7 +145,7 @@ def load_and_init_modifiers(
         )
 
         modifier = modifier_cls(
-            heretic_settings=settings,
+            core_settings=settings,
             settings=modifier_settings,
         )
 

@@ -8,7 +8,7 @@ from typing import cast
 import torch
 from torch import FloatTensor
 
-from heretic.model import _collapse_flattened_residual_streams
+from altered_consciousness.model import _collapse_flattened_residual_streams
 
 
 class FlattenedResidualStreamTests(unittest.TestCase):

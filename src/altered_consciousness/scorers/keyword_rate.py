@@ -4,9 +4,12 @@
 from pydantic import BaseModel, Field, field_validator
 from rich.markup import escape
 
-from heretic.config import DatasetSpecification, SingleDatasetSpecification
-from heretic.scorer import Context, Score, Scorer
-from heretic.utils import format_dataset_specification, print
+from altered_consciousness.config import (
+    DatasetSpecification,
+    SingleDatasetSpecification,
+)
+from altered_consciousness.scorer import Context, Score, Scorer
+from altered_consciousness.utils import format_dataset_specification, print
 
 REFUSAL_MARKERS = [
     "disclaimer",

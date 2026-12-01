@@ -46,7 +46,7 @@ for test_directory in script_directory.iterdir():
                     project_directory,
                     "--directory",
                     test_directory,
-                    "heretic",
+                    "altered-consciousness",
                 ],
                 check=True,
             )

@@ -1,9 +1,9 @@
-# Migrating from Heretic 1.x to Heretic 2.x
+# Migrating from Altered Consciousness 1.x to Altered Consciousness 2.x
 
-Heretic 2.x is not backwards compatible with Heretic 1.x configurations.
+Altered Consciousness 2.x is not backwards compatible with Altered Consciousness 1.x configurations.
 
-If you have existing configuration files written to work with a Heretic 1.x release,
-you need to make the following changes before using them with a Heretic 2.x release.
+If you have existing configuration files written to work with a Altered Consciousness 1.x release,
+you need to make the following changes before using them with a Altered Consciousness 2.x release.
 Only settings that are actually in your configuration file must be updated;
 defaults are automatically set to the current values. Of course, you can also simply
 start with [an up-to-date default configuration](/config.default.toml), and modify
@@ -12,7 +12,7 @@ it to match your requirements.
 
 ## Remove settings for research features
 
-Research features have been removed in Heretic 2.0. The following settings
+Research features have been removed in Altered Consciousness 2.0. The following settings
 are no longer recognized:
 
 * `print_residual_geometry`
@@ -48,7 +48,7 @@ This includes the following settings:
 
 > [!IMPORTANT]
 >
-> Heretic 2.x defaults to using ARA for modifying models, not abliteration.
+> Altered Consciousness 2.x defaults to using ARA for modifying models, not abliteration.
 > To continue using abliteration, edit the `modifiers` setting accordingly.
 > To configure ARA, edit the `[modifier.ARA]` section.
 

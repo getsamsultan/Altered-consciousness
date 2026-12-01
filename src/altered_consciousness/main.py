@@ -195,20 +195,15 @@ def obtain_export_strategy(
 
 
 def run():
-    # Modified "Pagga" font from https://budavariam.github.io/asciiart-text/
-    print(f"[cyan]█░█░█▀▀░█▀▄░█▀▀░▀█▀░█░█▀▀[/]  v{version('heretic-llm')}")
-    print(
-        "[cyan]█▀█░█▀▀░█▀▄░█▀▀░░█░░█░█░░[/]  [blue underline]https://heretic-project.org[/]"
-    )
-    print(
-        "[cyan]▀░▀░▀▀▀░▀░▀░▀▀▀░░▀░░▀░▀▀▀[/]  [blue underline]https://github.com/p-e-w/heretic[/]"
-    )
+    print(f"[bold cyan]Altered Consciousness[/]  v{version('altered-consciousness')}")
+    print("[dim]Enact Cyber fork of the original work by Philipp Emanuel Weidmann[/]")
+    print("[blue underline]https://github.com/getsamsultan/Altered-consciousness[/]")
     print()
 
     if (
         # There is at least one argument (argv[0] is the program name).
         len(sys.argv) > 1
-        # Heretic is being invoked in standard (model processing) mode.
+        # Altered Consciousness is being invoked in standard (model processing) mode.
         and "--collect-reproducibles" not in sys.argv
         and "--reproduce" not in sys.argv
         # No model has been explicitly provided.
@@ -220,7 +215,7 @@ def run():
         sys.argv.insert(-1, "--model")
 
     # Work around the "model" argument being required
-    # when Heretic is invoked in a non-processing mode.
+    # when Altered Consciousness is invoked in a non-processing mode.
     if (
         "--collect-reproducibles" in sys.argv or "--reproduce" in sys.argv
     ) and "--model" not in sys.argv:
@@ -240,7 +235,7 @@ def run():
 
         print()
         print(
-            "Run [bold]heretic --help[/] or see [bold]config.default.toml[/] for details about configuration parameters."
+            "Run [bold]altered-consciousness --help[/] or see [bold]config.default.toml[/] for details about configuration parameters."
         )
         return
 
@@ -258,9 +253,9 @@ def run():
         if reproduction_information["version"] != "4":
             print(
                 f"[red]Unsupported file format version: [bold]{reproduction_information['version']}[/].[/] "
-                "This version of Heretic reads version 4 (plugin-based) reproduce.json files. "
+                "This version of Altered Consciousness reads version 4 (plugin-based) reproduce.json files. "
                 "Older files were produced before the introduction of the plugin system and are not supported. "
-                "Please install Heretic 1.4 to use these files."
+                "Please install Altered Consciousness 1.4 to use these files."
             )
             return
 
@@ -748,7 +743,7 @@ def run():
             ),
             storage=storage,
             directions=directions,
-            study_name="heretic",
+            study_name="altered_consciousness",
             load_if_exists=True,
         )
 
@@ -933,7 +928,7 @@ def run():
                 if settings.enable_shell and trial == "shell":
                     print()
                     print(
-                        "[bold blue]This is an IPython shell running inside this Heretic session.[/]"
+                        "[bold blue]This is an IPython shell running inside this Altered Consciousness session.[/]"
                     )
                     print("Among other things, it has access to the following objects:")
                     print(
@@ -946,7 +941,7 @@ def run():
                         "* [bold]study[/], containing all trials in [bold]study.trials[/], and the Pareto front in [bold]study.best_trials[/]"
                     )
                     print(
-                        "* The special function [bold]choose_trial(trial)[/], which exits the shell and proceeds with the normal Heretic flow "
+                        "* The special function [bold]choose_trial(trial)[/], which exits the shell and proceeds with the normal Altered Consciousness flow "
                         "using the given trial object. The trial object is not restricted to trials from the Pareto front, "
                         "and can even be constructed ad-hoc."
                     )
@@ -1147,7 +1142,7 @@ def run():
                                 settings.upload_repo_id,
                                 questionary.text(
                                     "Name of repository:",
-                                    default=f"{user['name']}/{Path(settings.model).name}-heretic",
+                                    default=f"{user['name']}/{Path(settings.model).name}-altered",
                                 ),
                             )
                             if not repo_id:
@@ -1204,7 +1199,7 @@ def run():
                             if is_reproducible:
                                 if settings.upload_reproducibility_information is None:
                                     print(
-                                        "Heretic can add information to the repository that allows others to reproduce the model. "
+                                        "Altered Consciousness can add information to the repository that allows others to reproduce the model. "
                                         "This is optional, but valuable to the community as both a learning tool and to preserve computational work already done. "
                                         "Guaranteeing reproducibility requires basic system information (Python and OS version, CPU and GPU/accelerator info) "
                                         "as tensor operations can give different results in different system environments. "
@@ -1285,8 +1280,8 @@ def run():
                                     card.data = ModelCardData()
                                 if card.data.tags is None:
                                     card.data.tags = []
-                                if "heretic" not in card.data.tags:
-                                    card.data.tags.append("heretic")
+                                if "altered-consciousness" not in card.data.tags:
+                                    card.data.tags.append("altered-consciousness")
                                 for tag in settings.upload_tags:
                                     if tag not in card.data.tags:
                                         card.data.tags.append(tag)

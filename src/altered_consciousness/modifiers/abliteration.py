@@ -19,9 +19,12 @@ from pydantic import (
 )
 from torch import Tensor
 
-from heretic.config import DatasetSpecification, SingleDatasetSpecification
-from heretic.modifier import Context, Modifier, Serializable
-from heretic.utils import format_dataset_specification, print
+from altered_consciousness.config import (
+    DatasetSpecification,
+    SingleDatasetSpecification,
+)
+from altered_consciousness.modifier import Context, Modifier, Serializable
+from altered_consciousness.utils import format_dataset_specification, print
 
 
 @dataclass
@@ -433,10 +436,10 @@ class Abliteration(Modifier[Parameters]):
                         # svd_lowrank is randomized:
                         # https://github.com/pytorch/pytorch/blob/20919052303c0b5ba87f8bf7e19237dc33ab09d3/torch/_lowrank.py#L108-L109
                         # Reseed immediately before the call so restoring a trial is independent of RNG history.
-                        torch.manual_seed(self.heretic_settings.seed)
+                        torch.manual_seed(self.core_settings.seed)
                         # "It's safe to call this function if CUDA is not available;
                         # in that case, it is silently ignored."
-                        torch.cuda.manual_seed_all(self.heretic_settings.seed)  # ty:ignore[invalid-argument-type]
+                        torch.cuda.manual_seed_all(self.core_settings.seed)  # ty:ignore[invalid-argument-type]
                         U, S, Vh = torch.svd_lowrank(W, q=2 * r + 4, niter=6)
 
                         # Truncate it to the part we want to store in the LoRA adapter.

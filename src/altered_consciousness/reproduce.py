@@ -26,8 +26,8 @@ from rich.table import Table
 from .config import Settings
 from .system import (
     get_accelerator_info_dict,
-    get_heretic_version_info,
     get_requirements_dict,
+    get_version_info,
 )
 from .utils import ask_if_unset, print
 
@@ -41,6 +41,8 @@ def collect_reproducibles(path: str):
     api = HfApi()
 
     models = api.list_models(
+        # The public library of reproducible models is tagged by the original
+        # project, so this tag must stay as-is to find them on Hugging Face.
         filter=["heretic", "reproducible"],
         sort="created_at",
         expand=["gated", "tags"],
@@ -150,7 +152,7 @@ class MismatchSeverity(IntEnum):
 
 def get_package_mismatch_severity(package_name: str) -> MismatchSeverity:
     if package_name in [
-        "heretic-llm",
+        "altered-consciousness",
     ]:
         return MismatchSeverity.CRITICAL
     elif package_name in [
@@ -287,19 +289,19 @@ def check_environment(
         print(
             "[yellow]The provided JSON file does not contain system information. "
             "Some system parameters can affect reproducibility, but due to the lack of system information, "
-            "Heretic is unable to verify that those parameters match the original environment. "
+            "Altered Consciousness is unable to verify that those parameters match the original environment. "
             "Reproduction may or may not produce a byte-for-byte identical model.[/]"
         )
 
     requirements = get_requirements_dict()
-    requirements["heretic-llm"] = format_version_information(
-        asdict(get_heretic_version_info())
+    requirements["altered-consciousness"] = format_version_information(
+        asdict(get_version_info())
     )
     requirements["torch"] = torch.__version__
 
     original_requirements = reproduction_information["environment"]["requirements"]
-    original_requirements["heretic-llm"] = format_version_information(
-        reproduction_information["environment"]["heretic"]
+    original_requirements["altered-consciousness"] = format_version_information(
+        reproduction_information["environment"]["altered_consciousness"]
     )
     original_requirements["torch"] = reproduction_information["environment"][
         "pytorch_version"

@@ -8,7 +8,7 @@ from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import Whitespace
 from transformers import PreTrainedTokenizerFast
 
-from heretic.model import Model, chat_template_supports_system_role
+from altered_consciousness.model import Model, chat_template_supports_system_role
 
 # A template that rejects the system role the way Gemma 2's does.
 GEMMA_STYLE_TEMPLATE = (

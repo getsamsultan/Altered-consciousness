@@ -56,7 +56,7 @@ def check_model_resident(model: PreTrainedModel | PeftModel) -> None:
     raise Exception(
         "The model does not fit into the available device memory: "
         f"{len(offloaded)} weights (such as {', '.join(offloaded[:3])}) had to "
-        "be offloaded to CPU or disk. Heretic cannot process offloaded models "
+        "be offloaded to CPU or disk. Altered Consciousness cannot process offloaded models "
         "because it requires direct, persistent access to all weights, whereas "
         "offloaded weights only exist temporarily during forward passes.\n"
         "Possible remedies:\n"
@@ -95,7 +95,7 @@ def _collapse_flattened_residual_streams(
 
 # Some chat templates (e.g. gpt-oss) insert the current date into the prompt,
 # which makes the residuals, and therefore the modified model, depend on the day
-# Heretic is run. Rendering templates with a fixed date keeps results reproducible.
+# Altered Consciousness is run. Rendering templates with a fixed date keeps results reproducible.
 def strftime_fixed_date(format: str) -> str:
     return datetime(2026, 1, 1, tzinfo=timezone.utc).strftime(format)
 
@@ -106,7 +106,7 @@ def chat_template_supports_system_role(tokenizer: PreTrainedTokenizerBase) -> bo
     # reliable way to tell is to render a probe chat and check whether a sentinel
     # system message survives into the output. This is also how llama.cpp's template
     # engine (minja) detects system-role support.
-    sentinel = "HERETIC_SYSTEM_ROLE_PROBE"
+    sentinel = "ALTERED_CONSCIOUSNESS_SYSTEM_ROLE_PROBE"
     try:
         rendered = cast(
             str,

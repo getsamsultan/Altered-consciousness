@@ -1108,7 +1108,7 @@ wheels = [
 ]
 
 [[package]]
-name = "heretic-llm"
+name = "altered-consciousness"
 version = "2.2.0.dev0"
 source = { editable = "." }
 dependencies = [

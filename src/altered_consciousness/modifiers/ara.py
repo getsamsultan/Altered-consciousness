@@ -21,9 +21,12 @@ from pydantic import (
 from torch import Tensor
 from torch.optim import LBFGS
 
-from heretic.config import DatasetSpecification, SingleDatasetSpecification
-from heretic.modifier import Context, Modifier, Serializable
-from heretic.utils import format_dataset_specification, print
+from altered_consciousness.config import (
+    DatasetSpecification,
+    SingleDatasetSpecification,
+)
+from altered_consciousness.modifier import Context, Modifier, Serializable
+from altered_consciousness.utils import format_dataset_specification, print
 
 
 @dataclass
@@ -257,7 +260,7 @@ class ARA(Modifier[Parameters]):
         # The model's reset zeroes both A and B, where all gradients vanish,
         # so A must be initialized below for the optimization to make progress.
         # Generating on the CPU keeps A independent of the device and the global RNG state.
-        generator = torch.Generator().manual_seed(cast(int, self.heretic_settings.seed))
+        generator = torch.Generator().manual_seed(cast(int, self.core_settings.seed))
 
         for layer_index in range(
             parameters.start_layer_index,

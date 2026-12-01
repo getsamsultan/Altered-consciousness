@@ -1,5 +1,5 @@
 <!--
-Hey there, thanks for contributing to Heretic!
+Hey there, thanks for contributing to Altered Consciousness!
 
 Please provide a 100% HUMAN-WRITTEN description of the contents and purpose of this pull request.
 Use the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format for the pull request title.

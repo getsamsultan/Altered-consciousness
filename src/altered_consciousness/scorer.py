@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel
 
-from .config import Settings as HereticSettings
+from .config import Settings as CoreSettings
 from .plugin import Context, Plugin
 
 
@@ -44,10 +44,10 @@ class Scorer(Plugin, ABC):
 
     def __init__(
         self,
-        heretic_settings: HereticSettings,
+        core_settings: CoreSettings,
         settings: BaseModel | None = None,
     ) -> None:
-        super().__init__(heretic_settings=heretic_settings, settings=settings)
+        super().__init__(core_settings=core_settings, settings=settings)
 
     @abstractmethod
     def get_score(self, ctx: Context) -> Score:

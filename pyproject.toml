@@ -1,5 +1,5 @@
 [project]
-name = "heretic-llm"
+name = "altered-consciousness"
 version = "2.2.0.dev0"
 description = "Training-free language model modification"
 readme = "README.md"
@@ -54,14 +54,14 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://heretic-project.org"
-Documentation = "https://heretic-project.org/tutorial"
-Repository = "https://github.com/p-e-w/heretic.git"
-Issues = "https://github.com/p-e-w/heretic/issues"
-Changelog = "https://github.com/p-e-w/heretic/releases"
+Homepage = "https://enactcyber.com"
+Documentation = "https://github.com/getsamsultan/Altered-consciousness"
+Repository = "https://github.com/getsamsultan/Altered-consciousness.git"
+Issues = "https://github.com/getsamsultan/Altered-consciousness/issues"
+Upstream = "https://github.com/p-e-w/heretic"
 
 [project.scripts]
-heretic = "heretic.main:main"
+altered-consciousness = "altered_consciousness.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]
@@ -90,4 +90,4 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [tool.uv.build-backend]
-module-name = "heretic"
+module-name = "altered_consciousness"

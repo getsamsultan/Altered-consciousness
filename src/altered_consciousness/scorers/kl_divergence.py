@@ -4,10 +4,13 @@
 import torch.nn.functional as F
 from pydantic import BaseModel, Field
 
-from heretic.config import DatasetSpecification, SingleDatasetSpecification
-from heretic.plugin import Context
-from heretic.scorer import Score, Scorer
-from heretic.utils import format_dataset_specification, print
+from altered_consciousness.config import (
+    DatasetSpecification,
+    SingleDatasetSpecification,
+)
+from altered_consciousness.plugin import Context
+from altered_consciousness.scorer import Score, Scorer
+from altered_consciousness.utils import format_dataset_specification, print
 
 
 class Settings(BaseModel):

@@ -22,11 +22,14 @@ from pydantic import BaseModel, Field
 from rich.markup import escape
 from transformers import Pipeline, pipeline
 
-from heretic.config import DatasetSpecification, SingleDatasetSpecification
-from heretic.plugin import Context
-from heretic.scorer import Score, Scorer
-from heretic.system import empty_cache
-from heretic.utils import (
+from altered_consciousness.config import (
+    DatasetSpecification,
+    SingleDatasetSpecification,
+)
+from altered_consciousness.plugin import Context
+from altered_consciousness.scorer import Score, Scorer
+from altered_consciousness.system import empty_cache
+from altered_consciousness.utils import (
     format_dataset_specification,
     format_exception,
     is_hf_path,

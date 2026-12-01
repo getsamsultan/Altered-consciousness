@@ -23,7 +23,7 @@ from pydantic import BaseModel
 from torch import Tensor
 
 from .config import DatasetSpecification, SingleDatasetSpecification
-from .config import Settings as HereticSettings
+from .config import Settings as CoreSettings
 from .model import Model
 from .utils import Prompt, deep_merge_dicts, load_prompts
 
@@ -54,13 +54,13 @@ def get_plugin_namespace(
 
 def is_builtin_plugin(name: str) -> bool:
     """
-    Whether the plugin name refers to a plugin that ships with Heretic.
+    Whether the plugin name refers to a plugin that ships with Altered Consciousness.
 
     Only built-in plugins can be resolved when reproducing a model, so external
     plugins (file paths or third-party import paths) disable the reproducibility
     offer during upload.
     """
-    return name.startswith("heretic.")
+    return name.startswith("altered_consciousness.")
 
 
 def load_plugin(
@@ -114,7 +114,7 @@ def load_plugin(
         # We're writing directly to the sys.modules dict,
         # so the typical restrictions on module names
         # (no dots, slashes, etc.) don't apply.
-        module_name = f"heretic_plugin_{plugin_path}"
+        module_name = f"plugin_{plugin_path}"
 
         # Reuse already-loaded modules to avoid re-executing the plugin on repeated loads.
         module = sys.modules.get(module_name)
@@ -137,7 +137,7 @@ def load_plugin(
                 raise
 
         plugin_cls = validate_class(module, class_name)
-    # Fully-qualified import path, e.g "heretic.scorers.keyword_rate.KeywordRate".
+    # Fully-qualified import path, e.g "altered_consciousness.scorers.keyword_rate.KeywordRate".
     else:
         if "." not in name:
             raise ValueError(
@@ -159,10 +159,10 @@ def load_plugin(
 class Context:
     """
     Runtime context passed to plugins.
-    Acts as a quasi-API for plugins to access Heretic functionality.
+    Acts as a quasi-API for plugins to access Altered Consciousness functionality.
     """
 
-    def __init__(self, settings: HereticSettings, model: Model) -> None:
+    def __init__(self, settings: CoreSettings, model: Model) -> None:
         self._model = model
         self._settings = settings
         self._responses_cache: dict[tuple[tuple[str, str], ...], list[str]] = {}
@@ -198,11 +198,11 @@ class Context:
 
 class Plugin:
     """
-    Base class for Heretic plugins.
+    Base class for Altered Consciousness plugins.
 
     Plugins may define:
     - `settings: <BaseModelSubclass>` type annotation (recommended)
-      Heretic will validate the corresponding config table against it and pass
+      Altered Consciousness will validate the corresponding config table against it and pass
       an instance as `settings`.
     """
 
@@ -234,7 +234,7 @@ class Plugin:
     def __init__(
         self,
         *,
-        heretic_settings: HereticSettings,
+        core_settings: CoreSettings,
         settings: BaseModel | None = None,
     ) -> None:
         # Plugins that declare a settings schema should always receive
@@ -251,7 +251,7 @@ class Plugin:
                     f"{settings_model.__name__}"
                 )
         self.settings = settings
-        self.heretic_settings = heretic_settings
+        self.core_settings = core_settings
 
     @classmethod
     def validate_contract(cls) -> None:
@@ -363,7 +363,7 @@ class Plugin:
     ) -> None:
         """
         Write the plugin's effective (validated) settings back into
-        `heretic_settings.model_extra`, under the same namespace from which
+        `core_settings.model_extra`, under the same namespace from which
         the raw settings were read.
         """
         if self.settings is None:
@@ -373,7 +373,7 @@ class Plugin:
         key = class_name if not instance_name else f"{class_name}_{instance_name}"
 
         # Settings uses extra="allow", so model_extra is always a dictionary.
-        extra = cast(dict[str, Any], self.heretic_settings.model_extra)
+        extra = cast(dict[str, Any], self.core_settings.model_extra)
         namespace: dict[str, Any] = extra.setdefault(top_namespace, {})
 
         namespace[key] = self.settings.model_dump()

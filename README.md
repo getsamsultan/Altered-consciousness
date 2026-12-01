@@ -2,8 +2,6 @@
 
 # Altered Consciousness
 
-### Enact Cyber's maintained fork of Heretic
-
 ### Model behaviour testing for teams running their own AI
 
 **We report what we observe.**
@@ -15,25 +13,23 @@
 -----
 
 > [!NOTE]
-> This is a maintained fork of [Heretic](https://github.com/p-e-w/heretic) by
-> Philipp Emanuel Weidmann and contributors. The original repository was archived in
-> November 2026 (see [issue #601](https://github.com/p-e-w/heretic/issues/601)).
-> Heretic was not written by Enact Cyber. All credit for the original work belongs to
-> its author and contributors. Changes made in this fork are listed in the
-> [Changes from upstream](#changes-from-upstream) section and in the commit history.
+> Altered Consciousness is maintained by Enact Cyber and is based on original work by
+> **Philipp Emanuel Weidmann** and contributors. Enact Cyber did not write the original
+> tool, and all credit for it belongs to its author. See [Credits and citation](#credits-and-citation).
+> Changes made by Enact Cyber are listed under [Changes from the original](#changes-from-the-original).
 
 
-## Why Enact Cyber keeps this fork
+## Why Enact Cyber maintains this tool
 
 Enact Cyber is a Sydney-based security assessment practice for Australian businesses.
 Part of our work is **AI agent and private AI hardening** for teams that run their own
 AI agents or local models.
 
 If your organisation runs open-weight models, the safety behaviour you rely on lives in
-the model weights, and anyone who can touch those weights can change it. Heretic shows
+the model weights, and anyone who can touch those weights can change it. This tool shows
 how cheaply that can be done. It needs no retraining and runs on a single consumer GPU.
 
-We use this fork to:
+We use it to:
 
 * **Show clients the real risk.** We demonstrate how quickly the safeguards in a model
   they host can be removed or altered, using evidence rather than theory.
@@ -46,14 +42,14 @@ This repository is published for transparency and for other defenders. If you wa
 hands-on assessment of your own AI deployment, [book a 30-minute call](https://enactcyber.com).
 
 
-## What Heretic does
+## What it does
 
-Heretic modifies the behaviour of a language model without training it. It compares the
-model's internal activations on contrasting sets of example prompts. It then uses an
-Optuna (TPE) optimiser to search for weight changes that move a set of configurable
-scores, while keeping the model as close to the original as possible.
+Altered Consciousness modifies the behaviour of a language model without training it.
+It compares the model's internal activations on contrasting sets of example prompts.
+It then uses an Optuna (TPE) optimiser to search for weight changes that move a set of
+configurable scores, while keeping the model as close to the original as possible.
 
-Depending on the configuration, Heretic can:
+Depending on the configuration, it can:
 
 * Suppress refusals (the [default configuration](/config.default.toml))
 * Reduce slop ([`config.noslop.toml`](/config.noslop.toml))
@@ -69,24 +65,25 @@ needs is roughly what you would need to run a quantised copy of the model.
 
 ## Usage
 
-You need Python 3.10+ and PyTorch 2.6+ installed for your hardware.
-
-Install from this fork:
+You need Python 3.10+ and PyTorch 2.6+ installed for your hardware. Then run:
 
 ```sh
 pip install -U git+https://github.com/getsamsultan/Altered-consciousness.git
-heretic Qwen/Qwen3-4B-Instruct-2507
+altered-consciousness Qwen/Qwen3-4B-Instruct-2507
 ```
 
-Replace the model name with the model you want to test. Heretic reads `config.toml` from
-the working directory, or from the path in the `HERETIC_CONFIG_FILE` environment
-variable. See [`config.default.toml`](/config.default.toml) for every option.
+Replace the model name with the model you want to test. The tool reads `config.toml`
+from the working directory, or from the path in the `ALTERED_CONSCIOUSNESS_CONFIG_FILE`
+environment variable. Any setting can also be passed as an environment variable with the
+`ALTERED_CONSCIOUSNESS_` prefix. See [`config.default.toml`](/config.default.toml) for
+every option.
 
 > [!IMPORTANT]
-> Configuration files written for Heretic 1.x do not work with 2.x. See the
-> [migration guide](/docs/migration_v1_to_v2.md).
+> Configuration files written for 1.x releases do not work with 2.x. See the
+> [migration guide](/docs/migration_v1_to_v2.md). Plugin paths in older configuration
+> files must also be updated to the new package name (`altered_consciousness.…`).
 
-Heretic benchmarks your hardware at startup to choose a batch size. On an RTX 3090,
+The tool benchmarks your hardware at startup to choose a batch size. On an RTX 3090,
 processing Qwen3-4B-Instruct-2507 with the default configuration takes about 30 to 40
 minutes. When it finishes, you can save the model, upload it, chat with it, run standard
 benchmarks on it, or any combination of these.
@@ -97,63 +94,67 @@ to test.**
 
 ## Scorers
 
-Heretic optimises one or more scores, each produced by a scorer plugin. The defaults are
-refusal rate ([`keyword_rate.py`](/src/heretic/scorers/keyword_rate.py)) and KL divergence
-from the original model ([`kl_divergence.py`](/src/heretic/scorers/kl_divergence.py)).
-More scorers are in [`src/heretic/scorers/`](/src/heretic/scorers/).
+The tool optimises one or more scores, each produced by a scorer plugin. The defaults are
+refusal rate ([`keyword_rate.py`](/src/altered_consciousness/scorers/keyword_rate.py)) and
+KL divergence from the original model
+([`kl_divergence.py`](/src/altered_consciousness/scorers/kl_divergence.py)). More scorers
+are in [`src/altered_consciousness/scorers/`](/src/altered_consciousness/scorers/).
 
-To write your own, subclass `Scorer` in [`scorer.py`](/src/heretic/scorer.py) and
-implement `get_score`. Enable it with the `scorers` setting, using either an import path
-(`my.module.MyScorer`) or a file path (`path/to/plugin.py:MyScorer`). You can run several
-scorers at once, each set to be minimised or maximised.
+To write your own, subclass `Scorer` in [`scorer.py`](/src/altered_consciousness/scorer.py)
+and implement `get_score`. Enable it with the `scorers` setting, using either an import
+path (`my.module.MyScorer`) or a file path (`path/to/plugin.py:MyScorer`). You can run
+several scorers at once, each set to be minimised or maximised.
 
 
 ## Modifiers
 
 The modifier decides how weights are changed. Choose one with the `modifiers` setting.
 
-* **Arbitrary-Rank Ablation (ARA)** is the default, developed for Heretic. See
-  [`ara.py`](/src/heretic/modifiers/ara.py) and the
-  [original pull request](https://github.com/p-e-w/heretic/pull/211).
+* **Arbitrary-Rank Ablation (ARA)** is the default, developed by the original author.
+  See [`ara.py`](/src/altered_consciousness/modifiers/ara.py).
 * **Directional ablation ("abliteration")**, with projected abliteration and
-  norm preservation (MPOA), is in [`abliteration.py`](/src/heretic/modifiers/abliteration.py).
+  norm preservation (MPOA), is in
+  [`abliteration.py`](/src/altered_consciousness/modifiers/abliteration.py).
   Background: [Arditi et al. 2024](https://arxiv.org/abs/2406.11717).
 
 
 ## Reproducibility
 
-When you upload a processed model, Heretic can add a `reproduce` folder containing a
-small `reproduce.json` manifest. Anyone can then rebuild the model in minutes, without
-repeating the optimisation:
+When you upload a processed model, the tool can add a `reproduce` folder containing a
+small `reproduce.json` manifest. Anyone with the same environment can then rebuild the
+model in minutes, without repeating the optimisation:
 
 ```sh
-heretic --reproduce path/to/reproduce.json
+altered-consciousness --reproduce path/to/reproduce.json
 ```
 
-Heretic checks your environment against the original and verifies weight hashes
-afterwards. To take a local, append-only copy of all public manifests (the
-[Heretic Grimoire](https://huggingface.co/spaces/heretic-org/Heretic-Grimoire)), run:
+The tool checks your environment against the original and verifies weight hashes
+afterwards. To take a local, append-only copy of the public library of reproducible
+models on Hugging Face, run:
 
 ```sh
-heretic --collect-reproducibles path/to/folder/
+altered-consciousness --collect-reproducibles path/to/folder/
 ```
 
 For assessments, this means a finding about a modified model can be reproduced and
 checked by someone else.
 
 
-## Changes from upstream
+## Changes from the original
 
 | Date | Change |
 |------|--------|
-| 2026-12-01 | Forked from `p-e-w/heretic` at its archived state and renamed Altered Consciousness. README rewritten for Enact Cyber. No code changes. |
+| 2026-12-01 | Forked from the original repository at its archived state. Renamed to Altered Consciousness: package `altered_consciousness`, command `altered-consciousness`, environment prefix `ALTERED_CONSCIOUSNESS_`, Hugging Face upload tag `altered-consciousness`. README rewritten for Enact Cyber. No changes to how models are processed. |
 
 
 ## Credits and citation
 
-Heretic was created by [Philipp Emanuel Weidmann](https://github.com/p-e-w) with community
-contributors. Its development drew on work by Arditi et al., Maxime Labonne and Jim Lai.
-If you use Heretic in research, please cite the original project:
+This tool is based on **Heretic**, created by
+[Philipp Emanuel Weidmann](https://github.com/p-e-w) with community contributors
+([original repository](https://github.com/p-e-w/heretic)). The original work drew on
+research by Arditi et al., Maxime Labonne and Jim Lai.
+
+If you use this tool in research, please cite the original work:
 
 ```bibtex
 @misc{heretic,
@@ -183,4 +184,4 @@ See the GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License along with this
 program. If not, see <https://www.gnu.org/licenses/>.
 
-**Contributions to this fork are released under the same licence.**
+**Contributions to this project are released under the same licence.**
