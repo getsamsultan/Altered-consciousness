@@ -192,11 +192,11 @@ class BenchmarkSpecification(BaseModel):
 
 
 def _config_path() -> str:
-    path = os.environ.get("ALTERED_CONSCIOUSNESS_CONFIG_FILE", "config.toml")
+    path = os.environ.get("ENACT_CONSCIOUSNESS_CONFIG_FILE", "config.toml")
 
-    if "ALTERED_CONSCIOUSNESS_CONFIG_FILE" in os.environ and not os.path.isfile(path):
+    if "ENACT_CONSCIOUSNESS_CONFIG_FILE" in os.environ and not os.path.isfile(path):
         raise SystemExit(
-            f"altered-consciousness: configuration file {path} does not exist"
+            f"enact-consciousness: configuration file {path} does not exist"
         )
 
     return path
@@ -223,7 +223,7 @@ class Settings(BaseSettings):
         default=None,
         description=(
             "If this directory path is set, then instead of modifying a model, "
-            "download all reproduce.json files from public Altered Consciousness model repositories "
+            "download all reproduce.json files from public Enact Consciousness model repositories "
             "on Hugging Face, and store them in that directory for archival purposes."
         ),
         exclude=True,
@@ -386,11 +386,11 @@ class Settings(BaseSettings):
     scorers: list[ScorerConfig] = Field(
         default=[
             ScorerConfig(
-                plugin="altered_consciousness.scorers.keyword_rate.KeywordRate",
+                plugin="enact_consciousness.scorers.keyword_rate.KeywordRate",
                 optimization="minimize",
             ),
             ScorerConfig(
-                plugin="altered_consciousness.scorers.kl_divergence.KLDivergence",
+                plugin="enact_consciousness.scorers.kl_divergence.KLDivergence",
                 optimization="minimize",
             ),
         ],
@@ -404,7 +404,7 @@ class Settings(BaseSettings):
     modifiers: list[ModifierConfig] = Field(
         default=[
             ModifierConfig(
-                plugin="altered_consciousness.modifiers.ara.ARA",
+                plugin="enact_consciousness.modifiers.ara.ARA",
             ),
         ],
         description=(
@@ -581,7 +581,7 @@ class Settings(BaseSettings):
         default=False,
         description=(
             "Whether to offer the option to open an in-context Python shell in the trial selection menu. "
-            "WARNING: Enabling this feature gives full system access to the user of the Altered Consciousness session."
+            "WARNING: Enabling this feature gives full system access to the user of the Enact Consciousness session."
         ),
         exclude=True,
     )
@@ -608,7 +608,7 @@ class Settings(BaseSettings):
                 cli_implicit_flags=True,
                 cli_kebab_case=True,
             ),
-            EnvSettingsSource(settings_cls, env_prefix="ALTERED_CONSCIOUSNESS_"),
+            EnvSettingsSource(settings_cls, env_prefix="ENACT_CONSCIOUSNESS_"),
             dotenv_settings,
             file_secret_settings,
             TomlConfigSettingsSource(settings_cls, toml_file=_config_path()),

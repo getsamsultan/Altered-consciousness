@@ -19,12 +19,12 @@ from pydantic import (
 )
 from torch import Tensor
 
-from altered_consciousness.config import (
+from enact_consciousness.config import (
     DatasetSpecification,
     SingleDatasetSpecification,
 )
-from altered_consciousness.modifier import Context, Modifier, Serializable
-from altered_consciousness.utils import format_dataset_specification, print
+from enact_consciousness.modifier import Context, Modifier, Serializable
+from enact_consciousness.utils import format_dataset_specification, print
 
 
 @dataclass

@@ -1,6 +1,6 @@
 [project]
-name = "altered-consciousness"
-version = "2.2.0"
+name = "enact-consciousness"
+version = "3.0.0"
 description = "Training-free language model modification"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -57,14 +57,14 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/getsamsultan/Altered-consciousness"
-Documentation = "https://github.com/getsamsultan/Altered-consciousness"
-Repository = "https://github.com/getsamsultan/Altered-consciousness.git"
-Issues = "https://github.com/getsamsultan/Altered-consciousness/issues"
+Homepage = "https://github.com/getsamsultan/Enact-Consciousness"
+Documentation = "https://github.com/getsamsultan/Enact-Consciousness"
+Repository = "https://github.com/getsamsultan/Enact-Consciousness.git"
+Issues = "https://github.com/getsamsultan/Enact-Consciousness/issues"
 Upstream = "https://github.com/p-e-w/heretic"
 
 [project.scripts]
-altered-consciousness = "altered_consciousness.main:main"
+enact-consciousness = "enact_consciousness.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]
@@ -93,4 +93,4 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [tool.uv.build-backend]
-module-name = "altered_consciousness"
+module-name = "enact_consciousness"

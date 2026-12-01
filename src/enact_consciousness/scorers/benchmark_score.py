@@ -5,7 +5,7 @@ import lm_eval
 from lm_eval.models.huggingface import HFLM
 from pydantic import BaseModel, Field, NonNegativeInt
 
-from altered_consciousness.scorer import Context, Score, Scorer
+from enact_consciousness.scorer import Context, Score, Scorer
 
 
 class Settings(BaseModel):

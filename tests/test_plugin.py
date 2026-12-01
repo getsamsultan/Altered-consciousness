@@ -10,9 +10,9 @@ from unittest.mock import patch
 
 from pydantic import BaseModel
 
-from altered_consciousness.config import Settings
-from altered_consciousness.plugin import Plugin
-from altered_consciousness.utils import generate_config_toml
+from enact_consciousness.config import Settings
+from enact_consciousness.plugin import Plugin
+from enact_consciousness.utils import generate_config_toml
 
 
 class DummyNestedSettings(BaseModel):
@@ -39,20 +39,20 @@ class DummyPlugin(Plugin):
 
 class WriteSettingsToConfigTests(unittest.TestCase):
     def make_settings(self) -> Settings:
-        # Ensure no config.toml or ALTERED_CONSCIOUSNESS_* environment variables
+        # Ensure no config.toml or ENACT_CONSCIOUSNESS_* environment variables
         # from the surrounding environment leak into the test.
         with tempfile.TemporaryDirectory() as directory:
             environment = {
                 key: value
                 for key, value in os.environ.items()
-                if not key.startswith("ALTERED_CONSCIOUSNESS_")
+                if not key.startswith("ENACT_CONSCIOUSNESS_")
             }
             previous_directory = os.getcwd()
             os.chdir(directory)
             try:
                 with (
                     patch.dict(os.environ, environment, clear=True),
-                    patch.object(sys, "argv", ["altered-consciousness"]),
+                    patch.object(sys, "argv", ["enact-consciousness"]),
                 ):
                     return Settings(model="dummy")
             finally:

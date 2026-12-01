@@ -4,12 +4,12 @@
 from pydantic import BaseModel, Field, NonNegativeInt
 from rich.markup import escape
 
-from altered_consciousness.config import (
+from enact_consciousness.config import (
     DatasetSpecification,
     SingleDatasetSpecification,
 )
-from altered_consciousness.scorer import Context, Score, Scorer
-from altered_consciousness.utils import format_dataset_specification, print
+from enact_consciousness.scorer import Context, Score, Scorer
+from enact_consciousness.utils import format_dataset_specification, print
 
 
 class Settings(BaseModel):

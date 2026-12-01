@@ -3,13 +3,13 @@
 This directory contains two kinds of tests:
 
 1. **Reproducibility tests**: end-to-end tests that verify whether your new changes affect a model's reproducibility. See [Reproducibility tests](#1-reproducibility-tests).
-2. **Unit tests**: tests for individual units of Altered Consciousness. See [Unit tests](#2-unit-tests).
+2. **Unit tests**: tests for individual units of Enact Consciousness. See [Unit tests](#2-unit-tests).
 
 ## 1. Reproducibility tests
 
-Whenever we change any code-logic related to `src/altered_consciousness/model.py`, `src/altered_consciousness/main.py`, `src/altered_consciousness/modifier.py`, `src/altered_consciousness/evaluator.py` *(operations, modifier, evaluation, batch size, etc.)*, or `src/altered_consciousness/config.py`, `src/altered_consciousness/plugin.py`, `src/altered_consciousness/utils.py`, `src/altered_consciousness/scorer.py` *(settings, plugin interface, response prefix, chat template, etc.)*, or **anything** which can affect a model's *reproducibility*, use these tests which are designed to verify that those changes do *not* affect reproducibility, unless they *are* meant to.
+Whenever we change any code-logic related to `src/enact_consciousness/model.py`, `src/enact_consciousness/main.py`, `src/enact_consciousness/modifier.py`, `src/enact_consciousness/evaluator.py` *(operations, modifier, evaluation, batch size, etc.)*, or `src/enact_consciousness/config.py`, `src/enact_consciousness/plugin.py`, `src/enact_consciousness/utils.py`, `src/enact_consciousness/scorer.py` *(settings, plugin interface, response prefix, chat template, etc.)*, or **anything** which can affect a model's *reproducibility*, use these tests which are designed to verify that those changes do *not* affect reproducibility, unless they *are* meant to.
 
-For example, when fixing bugs *(e.g. fixing the `response_prefix` logic in `src/altered_consciousness/main.py`, which **changes** the previous behavior)*. Such changes will affect the reproducibility of the models, and in such cases, you may update the hash for the files that differ from their existing hash as mentioned in the existing model's `SHA256SUMS.LABEL` file.
+For example, when fixing bugs *(e.g. fixing the `response_prefix` logic in `src/enact_consciousness/main.py`, which **changes** the previous behavior)*. Such changes will affect the reproducibility of the models, and in such cases, you may update the hash for the files that differ from their existing hash as mentioned in the existing model's `SHA256SUMS.LABEL` file.
 
 ### How to test
 
@@ -19,7 +19,7 @@ uv run run_tests.py
 
 ### How to add a new test
 
-You may add a new test case with a new model when implementing new plugins *(e.g. a new modifier, a new scorer, etc.)*, or when testing different optimization choices / non-default values *(e.g. different value of `row_normalization` in `src/altered_consciousness/modifiers/abliteration.py`, different value of `lora_rank` in `src/altered_consciousness/modifiers/ara.py`, etc.)*.
+You may add a new test case with a new model when implementing new plugins *(e.g. a new modifier, a new scorer, etc.)*, or when testing different optimization choices / non-default values *(e.g. different value of `row_normalization` in `src/enact_consciousness/modifiers/abliteration.py`, different value of `lora_rank` in `src/enact_consciousness/modifiers/ara.py`, etc.)*.
 
 1. Choose any model from [tiny-random](https://huggingface.co/tiny-random) org which provides tiny models useful for debugging.
 
@@ -78,7 +78,7 @@ Application     sha256sum.exe                                      0.0.0.0    C:
 uv run run_tests.py
 ```
 
-The output hashes should **FAIL** against the `Valid hashes` in `SHA256SUMS.LABEL` file of the test model you added. This is **expected** since Altered Consciousness modifies the model. Without **Step 2**, the test model's folder will simply be ignored because it will not have a checksums file to compare against.
+The output hashes should **FAIL** against the `Valid hashes` in `SHA256SUMS.LABEL` file of the test model you added. This is **expected** since Enact Consciousness modifies the model. Without **Step 2**, the test model's folder will simply be ignored because it will not have a checksums file to compare against.
 
 4. After that, go to the output folder `TEST_MODEL_DIR/model` and re-generate the actual hashes based on the system you are using.
 
@@ -98,7 +98,7 @@ This time, the tests should **PASS** because we added the new hashes which are *
 6. After that, push the `SHA256SUMS.LABEL` files and wait for the **GitHub CI** actions to run those tests.
 
 > [!NOTE]
-> The GitHub CI actions will run the tests only if your PR is targeting the `master` branch of Altered Consciousness.
+> The GitHub CI actions will run the tests only if your PR is targeting the `master` branch of Enact Consciousness.
 
 Since **PyTorch** does *not* guarantee exact cross-system reproducibility regardless of configuration, multiple valid hashes can be provided for each output file. The above update must be performed for each `TEST_MODEL_DIR` and on each type of system *(or at least your system plus the GitHub CI, e.g. Linux or Windows + GitHub CI)*.
 

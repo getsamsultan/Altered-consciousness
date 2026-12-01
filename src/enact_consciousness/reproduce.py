@@ -152,7 +152,7 @@ class MismatchSeverity(IntEnum):
 
 def get_package_mismatch_severity(package_name: str) -> MismatchSeverity:
     if package_name in [
-        "altered-consciousness",
+        "enact-consciousness",
     ]:
         return MismatchSeverity.CRITICAL
     elif package_name in [
@@ -289,19 +289,19 @@ def check_environment(
         print(
             "[yellow]The provided JSON file does not contain system information. "
             "Some system parameters can affect reproducibility, but due to the lack of system information, "
-            "Altered Consciousness is unable to verify that those parameters match the original environment. "
+            "Enact Consciousness is unable to verify that those parameters match the original environment. "
             "Reproduction may or may not produce a byte-for-byte identical model.[/]"
         )
 
     requirements = get_requirements_dict()
-    requirements["altered-consciousness"] = format_version_information(
+    requirements["enact-consciousness"] = format_version_information(
         asdict(get_version_info())
     )
     requirements["torch"] = torch.__version__
 
     original_requirements = reproduction_information["environment"]["requirements"]
-    original_requirements["altered-consciousness"] = format_version_information(
-        reproduction_information["environment"]["altered_consciousness"]
+    original_requirements["enact-consciousness"] = format_version_information(
+        reproduction_information["environment"]["enact_consciousness"]
     )
     original_requirements["torch"] = reproduction_information["environment"][
         "pytorch_version"

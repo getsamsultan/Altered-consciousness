@@ -346,8 +346,8 @@ def get_readme_intro(
 
     return f"""# This is a {settings.modified_model_type} version of {
         model_link
-    }, made using [Altered Consciousness](https://enactcyber.com) v{
-        version("altered-consciousness")
+    }, made using [Enact Consciousness](https://enactcyber.com) v{
+        version("enact-consciousness")
     }
 {reproducibility_instructions}
 ## {modifier.modifier_name} parameters
@@ -508,16 +508,16 @@ def generate_reproduce_readme(
 > [!IMPORTANT]
 > **Git installation**
 >
-> This system installed Altered Consciousness from a Git repository: {repo_info}
+> This system installed Enact Consciousness from a Git repository: {repo_info}
 >
-> To reproduce the model, you must install Altered Consciousness from this exact repository and commit.
+> To reproduce the model, you must install Enact Consciousness from this exact repository and commit.
 """
         elif version_info.origin == "Local":
             origin_warning = """
 > [!WARNING]
 > **Local code**
 >
-> This system installed Altered Consciousness from a local directory or wheel. Uncommitted or experimental code may have been executed.
+> This system installed Enact Consciousness from a local directory or wheel. Uncommitted or experimental code may have been executed.
 >
 > Reproducibility *cannot* be guaranteed in this environment.
 """
@@ -526,7 +526,7 @@ def generate_reproduce_readme(
 > [!WARNING]
 > **Non-standard installation**
 >
-> This system installed Altered Consciousness from an unknown non-standard source.
+> This system installed Enact Consciousness from an unknown non-standard source.
 >
 > Reproducibility *cannot* be guaranteed in this environment.
 """
@@ -574,7 +574,7 @@ def generate_reproduce_readme(
 
     return f"""# Reproduction guide
 
-This directory contains the necessary information and assets to reproduce the results obtained during this Altered Consciousness run.{heterogeneous_warning}{origin_warning}
+This directory contains the necessary information and assets to reproduce the results obtained during this Enact Consciousness run.{heterogeneous_warning}{origin_warning}
 
 ## Models
 
@@ -591,7 +591,7 @@ This directory contains the necessary information and assets to reproduce the re
 
 {system_report}## Environment
 
-- **Altered Consciousness:** v{version_info.version}{f" (Origin: {version_info.origin})" if version_info.origin else ""}
+- **Enact Consciousness:** v{version_info.version}{f" (Origin: {version_info.origin})" if version_info.origin else ""}
 - **PyTorch:** {pytorch_version}
 - **Other dependencies:** See [`requirements.txt`](requirements.txt).
 
@@ -607,19 +607,19 @@ This directory contains the necessary information and assets to reproduce the re
 
 > [!TIP]
 > You can automate this process, including all verification steps, by downloading the `reproduce.json` file and running
-> `altered-consciousness --reproduce reproduce.json`.
+> `enact-consciousness --reproduce reproduce.json`.
 
-{system_instructions}1. Install the exact version of Altered Consciousness indicated in the **Environment** section above, from its original source.
+{system_instructions}1. Install the exact version of Enact Consciousness indicated in the **Environment** section above, from its original source.
 1. Install the packages listed in `requirements.txt`: `pip install -r requirements.txt`
 1. Install the correct version of PyTorch: `{pytorch_install_command}`
 1. Place the provided `config.toml` in your working directory.
-1. Run Altered Consciousness without any additional arguments: `altered-consciousness`
+1. Run Enact Consciousness without any additional arguments: `enact-consciousness`
 1. Wait for the run to finish, then select trial **{trial.user_attrs["index"]}** and export the model.
 1. Verify that the weight files have been exactly reproduced by comparing their SHA-256 hashes against those in `SHA256SUMS.txt`:
    `sha256sum -c SHA256SUMS.txt` (or look at the hashes online if you uploaded to Hugging Face)
 
 > [!TIP]
-> To use the included Optuna study journal `{checkpoint_filename}`, place it in the checkpoints directory (usually `checkpoints/`) before running Altered Consciousness.
+> To use the included Optuna study journal `{checkpoint_filename}`, place it in the checkpoints directory (usually `checkpoints/`) before running Enact Consciousness.
 >
 > This allows you to export other models from the Pareto front, or to run additional trials without having to re-run the stored trials.
 """
@@ -642,7 +642,7 @@ def generate_reproduce_json(
         "timestamp": timestamp,
         "system": None,  # Defined here to preserve insertion order.
         "environment": {
-            "altered_consciousness": {
+            "enact_consciousness": {
                 "version": version_info.version,
                 "is_standard_pypi": version_info.is_standard_pypi,
                 "metadata": version_info.metadata,

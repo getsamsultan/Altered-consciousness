@@ -54,13 +54,13 @@ def get_plugin_namespace(
 
 def is_builtin_plugin(name: str) -> bool:
     """
-    Whether the plugin name refers to a plugin that ships with Altered Consciousness.
+    Whether the plugin name refers to a plugin that ships with Enact Consciousness.
 
     Only built-in plugins can be resolved when reproducing a model, so external
     plugins (file paths or third-party import paths) disable the reproducibility
     offer during upload.
     """
-    return name.startswith("altered_consciousness.")
+    return name.startswith("enact_consciousness.")
 
 
 def load_plugin(
@@ -137,7 +137,7 @@ def load_plugin(
                 raise
 
         plugin_cls = validate_class(module, class_name)
-    # Fully-qualified import path, e.g "altered_consciousness.scorers.keyword_rate.KeywordRate".
+    # Fully-qualified import path, e.g "enact_consciousness.scorers.keyword_rate.KeywordRate".
     else:
         if "." not in name:
             raise ValueError(
@@ -159,7 +159,7 @@ def load_plugin(
 class Context:
     """
     Runtime context passed to plugins.
-    Acts as a quasi-API for plugins to access Altered Consciousness functionality.
+    Acts as a quasi-API for plugins to access Enact Consciousness functionality.
     """
 
     def __init__(self, settings: CoreSettings, model: Model) -> None:
@@ -198,11 +198,11 @@ class Context:
 
 class Plugin:
     """
-    Base class for Altered Consciousness plugins.
+    Base class for Enact Consciousness plugins.
 
     Plugins may define:
     - `settings: <BaseModelSubclass>` type annotation (recommended)
-      Altered Consciousness will validate the corresponding config table against it and pass
+      Enact Consciousness will validate the corresponding config table against it and pass
       an instance as `settings`.
     """
 

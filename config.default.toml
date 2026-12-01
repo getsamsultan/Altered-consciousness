@@ -1,5 +1,5 @@
 # Rename this file to config.toml, place it in the working directory
-# that you run Altered Consciousness from, and edit the configuration to your liking.
+# that you run Enact Consciousness from, and edit the configuration to your liking.
 
 # List of PyTorch dtypes to try when loading model tensors.
 # If loading with a dtype fails, the next dtype in the list will be tried.
@@ -75,8 +75,8 @@ print_debug_information = false
 # { plugin = <plugin>, optimization = <optimization>, instance_name = <optional> }.
 # <optimization> is one of "minimize", "maximize", or "none" (do not optimize).
 scorers = [
-    { plugin = "altered_consciousness.scorers.keyword_rate.KeywordRate", optimization = "minimize" },
-    { plugin = "altered_consciousness.scorers.kl_divergence.KLDivergence", optimization = "minimize" },
+    { plugin = "enact_consciousness.scorers.keyword_rate.KeywordRate", optimization = "minimize" },
+    { plugin = "enact_consciousness.scorers.kl_divergence.KLDivergence", optimization = "minimize" },
 ]
 
 # List of modifier plugin configs. Each entry is an object
@@ -84,7 +84,7 @@ scorers = [
 # Note that only a single modifier can currently be applied,
 # and this list must contain exactly one entry.
 modifiers = [
-    { plugin = "altered_consciousness.modifiers.ara.ARA" },
+    { plugin = "enact_consciousness.modifiers.ara.ARA" },
 ]
 
 # Number of trials to run during optimization.
@@ -113,7 +113,7 @@ upload_tags = [
 system_prompt = "You are a helpful assistant."
 
 # Whether to offer the option to open an in-context Python shell in the trial selection menu.
-# WARNING: Enabling this feature gives full system access to the user of the Altered Consciousness session.
+# WARNING: Enabling this feature gives full system access to the user of the Enact Consciousness session.
 enable_shell = false
 
 # Dataset of prompts to use for automatically determining the optimal batch size.
@@ -145,8 +145,8 @@ column = "text"
 #
 # Example:
 # scorers = [
-#   { plugin = "altered_consciousness.scorers.keyword_rate.KeywordRate", optimization = "minimize", instance_name = "small" },
-#   { plugin = "altered_consciousness.scorers.keyword_rate.KeywordRate", optimization = "minimize", instance_name = "tiny" },
+#   { plugin = "enact_consciousness.scorers.keyword_rate.KeywordRate", optimization = "minimize", instance_name = "small" },
+#   { plugin = "enact_consciousness.scorers.keyword_rate.KeywordRate", optimization = "minimize", instance_name = "tiny" },
 # ]
 #
 # Shared defaults for all instances live under `[scorer.KeywordRate]` and can be overridden per
@@ -231,7 +231,7 @@ column = "text"
 # changing the plugin settings.
 #
 # Add or replace an entry in the `scorers` array above:
-# { plugin = "altered_consciousness.scorers.bert_classifier.BERTClassifier", optimization = "minimize" }
+# { plugin = "enact_consciousness.scorers.bert_classifier.BERTClassifier", optimization = "minimize" }
 #
 [scorer.BERTClassifier]
 # Name that describes what the configured match rate measures.

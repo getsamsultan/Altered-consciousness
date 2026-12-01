@@ -132,7 +132,7 @@ class Evaluator:
     def all_scorers_builtin(self) -> bool:
         """
         Returns True if all scorers are built-in,
-        i.e included in Altered Consciousness by default.
+        i.e included in Enact Consciousness by default.
         """
         return all(
             is_builtin_plugin(entry.config.plugin) for entry in self._scorer_entries

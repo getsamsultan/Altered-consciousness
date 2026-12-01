@@ -22,14 +22,14 @@ from pydantic import BaseModel, Field
 from rich.markup import escape
 from transformers import Pipeline, pipeline
 
-from altered_consciousness.config import (
+from enact_consciousness.config import (
     DatasetSpecification,
     SingleDatasetSpecification,
 )
-from altered_consciousness.plugin import Context
-from altered_consciousness.scorer import Score, Scorer
-from altered_consciousness.system import empty_cache
-from altered_consciousness.utils import (
+from enact_consciousness.plugin import Context
+from enact_consciousness.scorer import Score, Scorer
+from enact_consciousness.system import empty_cache
+from enact_consciousness.utils import (
     format_dataset_specification,
     format_exception,
     is_hf_path,

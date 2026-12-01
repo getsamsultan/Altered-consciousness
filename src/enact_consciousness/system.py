@@ -152,7 +152,7 @@ def get_mps_driver_version() -> str | None:
 
 @dataclass
 class VersionInfo:
-    """Detailed information about the altered-consciousness installation."""
+    """Detailed information about the enact-consciousness installation."""
 
     version: str
     origin: str | None
@@ -161,9 +161,9 @@ class VersionInfo:
 
 
 def get_version_info() -> VersionInfo:
-    """Detects version and installation source (PyPI, Git, Local) of altered-consciousness."""
+    """Detects version and installation source (PyPI, Git, Local) of enact-consciousness."""
 
-    package_name = "altered-consciousness"
+    package_name = "enact-consciousness"
     origin_metadata: dict[str, Any] = {"type": "unknown"}
     # This package must be installed for this code to run.
     distribution = importlib.metadata.distribution(package_name)
@@ -421,12 +421,12 @@ def get_package_version(name: str) -> str:
 
 
 def get_requirements_dict() -> dict[str, str]:
-    """Recursively finds all direct and transitive dependencies of altered-consciousness and core libraries."""
+    """Recursively finds all direct and transitive dependencies of enact-consciousness and core libraries."""
 
-    # We start with altered-consciousness and the core compute libraries.
-    # PyTorch is not listed as a dependency in the altered-consciousness package
+    # We start with enact-consciousness and the core compute libraries.
+    # PyTorch is not listed as a dependency in the enact-consciousness package
     # because installation is hardware-specific and must be done manually.
-    packages_to_check = ["altered-consciousness", "torch", "torchaudio", "torchvision"]
+    packages_to_check = ["enact-consciousness", "torch", "torchaudio", "torchvision"]
 
     visited = set()
     required_packages = set()
@@ -467,10 +467,10 @@ def get_requirements_dict() -> dict[str, str]:
     version_info = get_version_info()
 
     for package in required_packages_sorted:
-        # If altered-consciousness was installed from source (Git/Local), exclude it
+        # If enact-consciousness was installed from source (Git/Local), exclude it
         # from requirements.txt to prevent pip from downloading an unrelated
         # version from PyPI during reproduction.
-        if package == "altered-consciousness" and not version_info.is_standard_pypi:
+        if package == "enact-consciousness" and not version_info.is_standard_pypi:
             continue
 
         dependencies[package] = get_package_version(package)

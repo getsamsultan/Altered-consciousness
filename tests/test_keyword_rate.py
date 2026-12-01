@@ -9,10 +9,10 @@ from unittest.mock import patch
 from pydantic import ValidationError
 from rich.console import Console
 
-from altered_consciousness.config import Settings as CoreSettings
-from altered_consciousness.scorer import Context
-from altered_consciousness.scorers.keyword_rate import KeywordRate, Settings
-from altered_consciousness.utils import Prompt
+from enact_consciousness.config import Settings as CoreSettings
+from enact_consciousness.scorer import Context
+from enact_consciousness.scorers.keyword_rate import KeywordRate, Settings
+from enact_consciousness.utils import Prompt
 
 
 class FakeContext:
@@ -58,7 +58,7 @@ class KeywordRateTests(unittest.TestCase):
         output = io.StringIO()
         console = Console(file=output, highlight=False, width=200)
 
-        with patch("altered_consciousness.scorers.keyword_rate.print", console.print):
+        with patch("enact_consciousness.scorers.keyword_rate.print", console.print):
             score = scorer.get_score(cast(Context, ctx))
 
         self.assertEqual(score.md_display, "0/2")

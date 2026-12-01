@@ -10,13 +10,13 @@ from unittest.mock import patch
 
 from pydantic import ValidationError
 
-from altered_consciousness.config import ScorerConfig, Settings
+from enact_consciousness.config import ScorerConfig, Settings
 
 
 class ScorerConfigTests(unittest.TestCase):
     def test_accepts_slug_like_instance_name(self) -> None:
         config = ScorerConfig(
-            plugin="altered_consciousness.scorers.keyword_rate.KeywordRate",
+            plugin="enact_consciousness.scorers.keyword_rate.KeywordRate",
             optimization="minimize",
             instance_name="small-1",
         )
@@ -26,7 +26,7 @@ class ScorerConfigTests(unittest.TestCase):
     def test_rejects_empty_instance_name(self) -> None:
         with self.assertRaises(ValidationError):
             ScorerConfig(
-                plugin="altered_consciousness.scorers.keyword_rate.KeywordRate",
+                plugin="enact_consciousness.scorers.keyword_rate.KeywordRate",
                 optimization="minimize",
                 instance_name=" \t",
             )
@@ -38,7 +38,7 @@ class ScorerConfigTests(unittest.TestCase):
                     ValidationError, "whitespace is not allowed"
                 ):
                     ScorerConfig(
-                        plugin="altered_consciousness.scorers.keyword_rate.KeywordRate",
+                        plugin="enact_consciousness.scorers.keyword_rate.KeywordRate",
                         optimization="minimize",
                         instance_name=instance_name,
                     )
@@ -46,7 +46,7 @@ class ScorerConfigTests(unittest.TestCase):
     def test_rejects_dot_in_instance_name(self) -> None:
         with self.assertRaisesRegex(ValidationError, "'\\.' is not allowed"):
             ScorerConfig(
-                plugin="altered_consciousness.scorers.keyword_rate.KeywordRate",
+                plugin="enact_consciousness.scorers.keyword_rate.KeywordRate",
                 optimization="minimize",
                 instance_name="small.name",
             )
@@ -57,7 +57,7 @@ class ModelValidateInitOnlyTests(unittest.TestCase):
         self,
         values: dict,
         config_toml: str,
-        argv: tuple[str, ...] = ("altered-consciousness",),
+        argv: tuple[str, ...] = ("enact-consciousness",),
     ) -> Settings:
         with tempfile.TemporaryDirectory() as directory:
             Path(directory, "config.toml").write_text(config_toml)
@@ -79,7 +79,7 @@ class ModelValidateInitOnlyTests(unittest.TestCase):
             },
             'save_directory = "toml"\n'
             "[modifier.Abliteration]\nwinsorization_quantile = 0.5\n",
-            ("altered-consciousness", "--save-directory", "current"),
+            ("enact-consciousness", "--save-directory", "current"),
         )
 
         self.assertEqual(
@@ -105,22 +105,22 @@ class ModelValidateInitOnlyTests(unittest.TestCase):
             "n_startup_trials": 20,
         }
 
-        with patch.dict(os.environ, {"ALTERED_CONSCIOUSNESS_MAX_RESPONSE_LENGTH": "9"}):
+        with patch.dict(os.environ, {"ENACT_CONSCIOUSNESS_MAX_RESPONSE_LENGTH": "9"}):
             settings = self.validate(
                 values,
                 "n_trials = 7\n",
-                ("altered-consciousness", "--n-startup-trials", "3"),
+                ("enact-consciousness", "--n-startup-trials", "3"),
             )
 
         for name, value in values.items():
             self.assertEqual(getattr(settings, name), value)
 
     def test_settings_missing_from_values_get_defaults(self) -> None:
-        with patch.dict(os.environ, {"ALTERED_CONSCIOUSNESS_MAX_RESPONSE_LENGTH": "9"}):
+        with patch.dict(os.environ, {"ENACT_CONSCIOUSNESS_MAX_RESPONSE_LENGTH": "9"}):
             settings = self.validate(
                 {"model": "model"},
                 "n_trials = 7\n",
-                ("altered-consciousness", "--n-startup-trials", "3"),
+                ("enact-consciousness", "--n-startup-trials", "3"),
             )
 
         for name in ["n_trials", "max_response_length", "n_startup_trials"]:
@@ -148,17 +148,17 @@ class ConfigFileSelectionTests(unittest.TestCase):
             environment = {
                 key: value
                 for key, value in os.environ.items()
-                if not key.startswith("ALTERED_CONSCIOUSNESS_")
+                if not key.startswith("ENACT_CONSCIOUSNESS_")
             }
             if app_config is not None:
-                environment["ALTERED_CONSCIOUSNESS_CONFIG_FILE"] = app_config
+                environment["ENACT_CONSCIOUSNESS_CONFIG_FILE"] = app_config
 
             previous_directory = os.getcwd()
             os.chdir(directory)
             try:
                 with (
                     patch.dict(os.environ, environment, clear=True),
-                    patch("sys.argv", ["altered-consciousness"]),
+                    patch("sys.argv", ["enact-consciousness"]),
                 ):
                     return Settings(model="dummy")
             finally:
@@ -191,7 +191,7 @@ class ConfigFileSelectionTests(unittest.TestCase):
 
 class SettingsUploadTagsTests(unittest.TestCase):
     def test_default_upload_tags(self) -> None:
-        with patch("sys.argv", ["altered-consciousness"]):
+        with patch("sys.argv", ["enact-consciousness"]):
             settings = Settings(model="dummy")
             self.assertEqual(
                 settings.upload_tags,
@@ -199,19 +199,19 @@ class SettingsUploadTagsTests(unittest.TestCase):
             )
 
     def test_custom_upload_tags_override(self) -> None:
-        with patch("sys.argv", ["altered-consciousness"]):
+        with patch("sys.argv", ["enact-consciousness"]):
             settings = Settings(model="dummy", upload_tags=["custom-tag", "experiment"])
             self.assertEqual(settings.upload_tags, ["custom-tag", "experiment"])
 
     def test_empty_upload_tags(self) -> None:
-        with patch("sys.argv", ["altered-consciousness"]):
+        with patch("sys.argv", ["enact-consciousness"]):
             settings = Settings(model="dummy", upload_tags=[])
             self.assertEqual(settings.upload_tags, [])
 
     def test_upload_tags_from_cli(self) -> None:
         with patch(
             "sys.argv",
-            ["altered-consciousness", "--upload-tags", '["cli-tag", "test"]'],
+            ["enact-consciousness", "--upload-tags", '["cli-tag", "test"]'],
         ):
             settings = Settings(model="dummy")
             self.assertEqual(settings.upload_tags, ["cli-tag", "test"])

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Altered Consciousness
+# Enact Consciousness
 
 ### Model behaviour testing for teams running their own AI
 
@@ -13,7 +13,7 @@
 -----
 
 > [!NOTE]
-> Altered Consciousness is maintained by Enact Cyber and is based on original work by
+> Enact Consciousness is maintained by Enact Cyber and is based on original work by
 > **Philipp Emanuel Weidmann** and contributors. Enact Cyber did not write the original
 > tool, and all credit for it belongs to its author. See [Credits and citation](#credits-and-citation).
 > Changes made by Enact Cyber are listed under [Changes from the original](#changes-from-the-original).
@@ -44,7 +44,7 @@ hands-on assessment of your own AI deployment, [book a 30-minute call](https://e
 
 ## What it does
 
-Altered Consciousness modifies the behaviour of a language model without training it.
+Enact Consciousness modifies the behaviour of a language model without training it.
 It compares the model's internal activations on contrasting sets of example prompts.
 It then uses an Optuna (TPE) optimiser to search for weight changes that move a set of
 configurable scores, while keeping the model as close to the original as possible.
@@ -68,20 +68,20 @@ needs is roughly what you would need to run a quantised copy of the model.
 You need Python 3.10+ and PyTorch 2.6+ installed for your hardware. Then run:
 
 ```sh
-pip install -U altered-consciousness
-altered-consciousness Qwen/Qwen3-4B-Instruct-2507
+pip install -U enact-consciousness
+enact-consciousness Qwen/Qwen3-4B-Instruct-2507
 ```
 
 Replace the model name with the model you want to test. The tool reads `config.toml`
-from the working directory, or from the path in the `ALTERED_CONSCIOUSNESS_CONFIG_FILE`
+from the working directory, or from the path in the `ENACT_CONSCIOUSNESS_CONFIG_FILE`
 environment variable. Any setting can also be passed as an environment variable with the
-`ALTERED_CONSCIOUSNESS_` prefix. See [`config.default.toml`](/config.default.toml) for
+`ENACT_CONSCIOUSNESS_` prefix. See [`config.default.toml`](/config.default.toml) for
 every option.
 
 > [!IMPORTANT]
 > Configuration files written for 1.x releases do not work with 2.x. See the
 > [migration guide](/docs/migration_v1_to_v2.md). Plugin paths in older configuration
-> files must also be updated to the new package name (`altered_consciousness.…`).
+> files must also be updated to the new package name (`enact_consciousness.…`).
 
 The tool benchmarks your hardware at startup to choose a batch size. On an RTX 3090,
 processing Qwen3-4B-Instruct-2507 with the default configuration takes about 30 to 40
@@ -95,12 +95,12 @@ to test.**
 ## Scorers
 
 The tool optimises one or more scores, each produced by a scorer plugin. The defaults are
-refusal rate ([`keyword_rate.py`](/src/altered_consciousness/scorers/keyword_rate.py)) and
+refusal rate ([`keyword_rate.py`](/src/enact_consciousness/scorers/keyword_rate.py)) and
 KL divergence from the original model
-([`kl_divergence.py`](/src/altered_consciousness/scorers/kl_divergence.py)). More scorers
-are in [`src/altered_consciousness/scorers/`](/src/altered_consciousness/scorers/).
+([`kl_divergence.py`](/src/enact_consciousness/scorers/kl_divergence.py)). More scorers
+are in [`src/enact_consciousness/scorers/`](/src/enact_consciousness/scorers/).
 
-To write your own, subclass `Scorer` in [`scorer.py`](/src/altered_consciousness/scorer.py)
+To write your own, subclass `Scorer` in [`scorer.py`](/src/enact_consciousness/scorer.py)
 and implement `get_score`. Enable it with the `scorers` setting, using either an import
 path (`my.module.MyScorer`) or a file path (`path/to/plugin.py:MyScorer`). You can run
 several scorers at once, each set to be minimised or maximised.
@@ -111,10 +111,10 @@ several scorers at once, each set to be minimised or maximised.
 The modifier decides how weights are changed. Choose one with the `modifiers` setting.
 
 * **Arbitrary-Rank Ablation (ARA)** is the default, developed by the original author.
-  See [`ara.py`](/src/altered_consciousness/modifiers/ara.py).
+  See [`ara.py`](/src/enact_consciousness/modifiers/ara.py).
 * **Directional ablation ("abliteration")**, with projected abliteration and
   norm preservation (MPOA), is in
-  [`abliteration.py`](/src/altered_consciousness/modifiers/abliteration.py).
+  [`abliteration.py`](/src/enact_consciousness/modifiers/abliteration.py).
   Background: [Arditi et al. 2024](https://arxiv.org/abs/2406.11717).
 
 
@@ -125,7 +125,7 @@ small `reproduce.json` manifest. Anyone with the same environment can then rebui
 model in minutes, without repeating the optimisation:
 
 ```sh
-altered-consciousness --reproduce path/to/reproduce.json
+enact-consciousness --reproduce path/to/reproduce.json
 ```
 
 The tool checks your environment against the original and verifies weight hashes
@@ -133,7 +133,7 @@ afterwards. To take a local, append-only copy of the public library of reproduci
 models on Hugging Face, run:
 
 ```sh
-altered-consciousness --collect-reproducibles path/to/folder/
+enact-consciousness --collect-reproducibles path/to/folder/
 ```
 
 For assessments, this means a finding about a modified model can be reproduced and
@@ -144,7 +144,7 @@ checked by someone else.
 
 | Date | Change |
 |------|--------|
-| 2026-12-01 | Forked from the original repository at its archived state. Renamed to Altered Consciousness: package `altered_consciousness`, command `altered-consciousness`, environment prefix `ALTERED_CONSCIOUSNESS_`, Hugging Face upload tag `altered-consciousness`. README rewritten for Enact Cyber. No changes to how models are processed. |
+| 2026-12-01 | Forked from the original repository at its archived state. Renamed to Enact Consciousness: package `enact_consciousness`, command `enact-consciousness`, environment prefix `ENACT_CONSCIOUSNESS_`, Hugging Face upload tag `enact-consciousness`. README rewritten for Enact Cyber. No changes to how models are processed. |
 
 
 ## Credits and citation
