@@ -91,6 +91,11 @@ benchmarks on it, or any combination of these.
 **Only process models you are licensed to modify, and only on systems you are authorised
 to test.**
 
+**Enact Cyber does not publish modified models.** We publish measurements, methods and
+reproduce manifests, never a model with its safeguards removed. Uploads are tagged
+`enact-consciousness` on Hugging Face; that tag means the model was processed with this
+tool, not that Enact Cyber made, checked or endorses it.
+
 
 ## Scorers
 
@@ -145,6 +150,7 @@ checked by someone else.
 | Date | Change |
 |------|--------|
 | 2026-12-01 | Forked from the original repository at its archived state. Renamed to Enact Consciousness: package `enact_consciousness`, command `enact-consciousness`, environment prefix `ENACT_CONSCIOUSNESS_`, Hugging Face upload tag `enact-consciousness`. README rewritten for Enact Cyber. No changes to how models are processed. |
+| 2026-12-01 | Version 3.0.0. The project was briefly named Altered Consciousness earlier the same day and was never released under that name. The major version changed because the environment variable prefix changed, so existing setups must update their settings. |
 
 
 ## Credits and citation
